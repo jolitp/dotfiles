@@ -10,7 +10,13 @@
   config = {
     boot = {
       # Zen 1 (Ryzen 5 1600) freezes/reboots at idle because of deep C-states
-      kernelParams = ["processor.max_cstate=1"];
+      kernelParams = [
+        "processor.max_cstate=1"
+        # Samsung 980 NVMe loses the interrupt for I/O queue 1 since the RTX 5060 Ti
+        # went in (30s "timeout, completion polled" stalls); rule out power saving
+        "nvme_core.default_ps_max_latency_us=0"
+        "pcie_aspm=off"
+      ];
 
       # Bootloader
       loader = {
