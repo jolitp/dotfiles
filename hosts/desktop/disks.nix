@@ -32,6 +32,12 @@ in {
       options = ntfs;
     };
 
+    # /mnt/HOME's root belongs to root, so Dolphin can't create the per-disk trash
+    # there and offers to delete permanently instead
+    systemd.tmpfiles.rules = [
+      "d /mnt/HOME/.Trash-1000 0700 jolitp users -"
+    ];
+
     # VM images live on the NVMe: the root SSD is DRAM-less and stalls under
     # the VMs' random writes. Bind mount keeps the path, so snapshots still
     # find their backing files
