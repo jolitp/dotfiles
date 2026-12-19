@@ -113,6 +113,11 @@ in {
             */
             ''
               # 1000 (default): General configuration (replaces initExtra)
+
+              # catppuccin.lazygit (now disabled) exported LG_CONFIG_FILE pointing at a
+              # read-only store theme; sessions started before the switch still carry it.
+              # Only clear it when it points at that theme, so a deliberate value survives.
+              [[ "$LG_CONFIG_FILE" == /nix/store/*catppuccin-lazygit* ]] && unset LG_CONFIG_FILE
             '';
           zshConfigAfter =
             lib.mkOrder 1500

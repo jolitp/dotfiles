@@ -108,8 +108,27 @@
     #};
     # K
     # L
+    # catppuccin's lazygit theme (mocha/mauve.yml) still has gui.authorColors,
+    # which lazygit >= 0.66 wants under gui.theme; it tries to migrate the
+    # read-only store file and errors on every launch. Inline the theme instead.
+    catppuccin.lazygit.enable = false;
     programs.lazygit = {
       enable = true;
+      settings.gui.theme = {
+        activeBorderColor = [ "#cba6f7" "bold" ];
+        inactiveBorderColor = [ "#a6adc8" ];
+        searchingActiveBorderColor = [ "#f9e2af" ];
+        optionsTextColor = [ "#89b4fa" ];
+        selectedLineBgColor = [ "#313244" ];
+        inactiveViewSelectedLineBgColor = [ "#6c7086" ];
+        cherryPickedCommitFgColor = [ "#cba6f7" ];
+        cherryPickedCommitBgColor = [ "#45475a" ];
+        markedBaseCommitFgColor = [ "#89b4fa" ];
+        markedBaseCommitBgColor = [ "#f9e2af" ];
+        unstagedChangesColor = [ "#f38ba8" ];
+        defaultFgColor = [ "#cdd6f4" ];
+        authorColors."*" = "#b4befe";
+      };
     };
     programs.lf.enable = true;
     # M
