@@ -188,7 +188,7 @@
   };
 
   # Copy the value from the /etc/nixos/configuration.nix the installer generated
-  system.stateVersion = "26.05"; # DO NOT CHANGE after the install!!!
+  system.stateVersion = "26.11"; # DO NOT CHANGE after the install!!!
 
   nix.settings.experimental-features = [
     "nix-command"
