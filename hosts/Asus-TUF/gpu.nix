@@ -40,5 +40,9 @@
 
     # ASUS fan profiles, keyboard LEDs and battery charge limit (asusctl)
     services.asusd.enable = true;
+    # the hardened unit has ReadWritePaths=/etc/asusd/; if the dir is missing,
+    # namespace setup fails (status=226/NAMESPACE) and asusd never starts.
+    # asusd writes its runtime config (fan curves, aura, etc.) here.
+    systemd.tmpfiles.rules = [ "d /etc/asusd 0755 root root -" ];
   }; # config = {
 }
