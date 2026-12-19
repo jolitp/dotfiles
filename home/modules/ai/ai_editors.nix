@@ -11,7 +11,7 @@
     # AI editors
     zed-editor
     code-cursor
-    windsurf
+    # windsurf
 
     # AI CLI
     claude-code

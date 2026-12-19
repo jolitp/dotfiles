@@ -15,7 +15,7 @@
         google-chrome
         brave
         librewolf
-        floorp-bin
+        # floorp-bin # removed from nixpkgs (no maintainer); install through flatpak if needed
         tor
         vivaldi
         vivaldi-ffmpeg-codecs
