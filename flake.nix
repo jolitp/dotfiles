@@ -10,6 +10,10 @@
 
     nur.url = "github:nix-community/nur";
 
+    # Ready-made hardware modules (laptops, CPUs, GPUs)
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
+
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -39,6 +43,7 @@
       stylix,
       catppuccin,
       openspec,
+      nixos-hardware,
       #nvf,
       ...
     }@inputs:
@@ -46,7 +51,7 @@
       # ---- SYSTEM SETTINGS ---- #
       systemSettings = {
         system_architecture = "x86_64-linux"; # system architecture
-        hostname = "laptop"; # hostname
+        hostname = "desktop"; # hostname (unused: each host sets networking.hostName)
         #profile = "personal"; # select a profile defined from my profiles directory
         timezone = "America/Sao_Paulo"; # select timezone
         locale = "en_US.UTF-8"; # select locale
@@ -130,11 +135,11 @@
           };
         }; # desktop
 
-        laptop = lib.nixosSystem {
+        # Old laptop (broken)
+        "Lenovo-Ideapad-Gaming-3" = lib.nixosSystem {
           inherit system;
           modules = [
-            # ./hosts/${systemSettings.hostname}/configuration.nix
-            ./hosts/laptop/configuration.nix
+            ./hosts/Lenovo-Ideapad-Gaming-3/configuration.nix
             stylix.nixosModules.stylix
             catppuccin.nixosModules.catppuccin
             overlayModule
@@ -147,7 +152,31 @@
             inherit userSettings;
             inherit openspec;
           };
-        }; # laptop
+        }; # Lenovo-Ideapad-Gaming-3
+
+        # ASUS TUF Gaming F16 (Intel Core 5 + RTX 3050)
+        "Asus-TUF" = lib.nixosSystem {
+          inherit system;
+          modules = [
+            ./hosts/Asus-TUF/configuration.nix
+            # No TUF F16 profile in nixos-hardware; same modules as its TUF F15 one
+            nixos-hardware.nixosModules.common-cpu-intel
+            nixos-hardware.nixosModules.common-gpu-nvidia
+            nixos-hardware.nixosModules.common-pc-laptop
+            nixos-hardware.nixosModules.common-pc-ssd
+            stylix.nixosModules.stylix
+            catppuccin.nixosModules.catppuccin
+            overlayModule
+          ];
+          specialArgs = {
+            inherit system;
+            #inherit pkgs;
+            inherit pkgs-unstable;
+            inherit systemSettings;
+            inherit userSettings;
+            inherit openspec;
+          };
+        }; # Asus-TUF
 
         vm = lib.nixosSystem {
           inherit system;

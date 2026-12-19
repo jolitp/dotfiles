@@ -76,7 +76,7 @@ host := `hostname`
 
 # Diff current system vs newly built system (before switching) (dry-run)
 diff-preview:
-    nix build .#nixosConfigurations.laptop.config.system.build.toplevel --no-link --print-out-paths \
+    nix build .#nixosConfigurations.{{host}}.config.system.build.toplevel --no-link --print-out-paths \
       | xargs -I{} nvd diff /run/current-system {}
 
 # Diff Home Manager generations

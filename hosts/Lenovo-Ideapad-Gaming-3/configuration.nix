@@ -78,7 +78,7 @@
     STEAM_EXTRA_COMPAT_TOOLS_PATHS = "/home/jolitp/.steam/root/compatibilitytools.d";
   };
 
-  networking.hostName = "laptop"; # Define your hostname.
+  networking.hostName = "Lenovo-Ideapad-Gaming-3"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
