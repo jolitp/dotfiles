@@ -98,6 +98,8 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  # Desliga o power saving do WiFi (causa comum de desconexão em jogos como PoE2).
+  networking.networkmanager.wifi.powersave = false;
 
   # Set your time zone.
   time.timeZone = "America/Sao_Paulo";
