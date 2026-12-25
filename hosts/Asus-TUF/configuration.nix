@@ -74,6 +74,17 @@
 
   hardware.bluetooth.enable = true;
 
+  # Swapfile de 16 GiB (15 GiB de RAM e jogos como PoE2 enchem a memória).
+  # O NixOS cria o arquivo sozinho no primeiro boot/switch.
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024; # em MiB
+    }
+  ];
+  # Só usa swap quando a RAM realmente apertar.
+  boot.kernel.sysctl."vm.swappiness" = 10;
+
   environment.sessionVariables = {
     STEAM_EXTRA_COMPAT_TOOLS_PATHS = "/home/jolitp/.steam/root/compatibilitytools.d";
   };
