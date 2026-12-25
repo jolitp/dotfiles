@@ -32,6 +32,11 @@
 
     openspec.url = "github:Fission-AI/OpenSpec";
     openspec.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Blender + Claude (Claude Desktop, claude-blender command, Blender MCP server)
+    claude-blender.url = "path:./home/modules/ai/claude-blender";
+    # 26.05's Blender (5.1.1) already meets the add-on's 5.1+ requirement
+    claude-blender.inputs.nixpkgs.follows = "nixpkgs";
   }; # inputs
 
   outputs =
@@ -206,6 +211,7 @@
           modules = [
             ./home/home.nix
             catppuccin.homeModules.catppuccin
+            inputs.claude-blender.homeModules.default
           ]; # modules
 
           extraSpecialArgs = {

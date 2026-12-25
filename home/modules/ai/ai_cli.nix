@@ -20,4 +20,11 @@
     # open-webui
 
   ];
+
+  # Blender + Claude Desktop + `claude-blender` (Claude Code wired to Blender's MCP server)
+  # flake: ./claude-blender/flake.nix
+  programs.claude-blender = {
+    enable = true;
+    blender = pkgs.blender; # same Blender as home/packages.nix
+  };
 }
