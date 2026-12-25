@@ -19,6 +19,9 @@
     ollama
     # open-webui
 
+    # Spec-Driven Development (github/spec-kit) — provides `specify`
+    spec-kit
+
   ];
 
   # Blender + Claude Desktop + `claude-blender` (Claude Code wired to Blender's MCP server)
